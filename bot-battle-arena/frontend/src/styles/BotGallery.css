@@ -1,0 +1,64 @@
+.bot-gallery-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.gallery-header h2 {
+  color: #2c3e50;
+  margin: 0;
+}
+
+.bot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.bot-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.bot-card:hover {
+  transform: translateY(-5px);
+}
+
+.bot-card h3 {
+  margin: 0 0 1rem 0;
+  color: #2c3e50;
+}
+
+.bot-language {
+  color: #7f8c8d;
+  margin: 0.5rem 0;
+}
+
+.bot-stats {
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: #34495e;
+}
+
+.bot-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  color: #7f8c8d;
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🕹️ Local LAN Arcade</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen active">
+      <div class="arcade-header">
+        <h1 class="neon-text">🕹️ LAN ARCADE</h1>
+        <p class="subtitle">Insert Coin to Continue</p>
+      </div>
+
+      <div class="menu-container">
+        <input type="text" id="player-name" placeholder="Enter Player Name" maxlength="20" class="arcade-input">
+        
+        <div class="game-grid">
+          <div class="game-card" data-game="space-invaders">
+            <div class="game-icon">👾</div>
+            <h3>Space Invaders</h3>
+            <p>Defend Earth!</p>
+            <span class="players">1-4 Players</span>
+          </div>
+
+          <div class="game-card" data-game="pong">
+            <div class="game-icon">🏓</div>
+            <h3>Pong</h3>
+            <p>Classic Paddle Battle</p>
+            <span class="players">2 Players</span>
+          </div>
+
+          <div class="game-card" data-game="snake">
+            <div class="game-icon">🐍</div>
+            <h3>Snake Race</h3>
+            <p>Eat & Compete!</p>
+            <span class="players">1-4 Players</span>
+          </div>
+
+          <div class="game-card" data-game="breakout">
+            <div class="game-icon">🧱</div>
+            <h3>Breakout</h3>
+            <p>Smash the Bricks</p>
+            <span class="players">1 Player</span>
+          </div>
+
+          <div class="game-card" data-game="tetris">
+            <div class="game-icon">🔲</div>
+            <h3>Tetris</h3>
+            <p>Block Puzzle Master</p>
+            <span class="players">1 Player</span>
+          </div>
+
+          <div class="game-card" data-game="asteroids">
+            <div class="game-icon">☄️</div>
+            <h3>Asteroids</h3>
+            <p>Space Shooter</p>
+            <span class="players">1 Player</span>
+          </div>
+
+          <div class="game-card" data-game="pacman">
+            <div class="game-icon">🟡</div>
+            <h3>Pac-Man</h3>
+            <p>Eat Dots & Ghosts</p>
+            <span class="players">1 Player</span>
+          </div>
+
+          <div class="game-card" data-game="racing">
+            <div class="game-icon">🏎️</div>
+            <h3>Racing</h3>
+            <p>High Speed Chase</p>
+            <span class="players">1 Player</span>
+          </div>
+
+          <div class="game-card" data-game="tank-battle">
+            <div class="game-icon">🚜</div>
+            <h3>Tank Battle</h3>
+            <p>Destroy Enemies!</p>
+            <span class="players">1-4 Players</span>
+          </div>
+        </div>
+
+        <button id="view-leaderboard-btn" class="arcade-button secondary">View Leaderboards</button>
+      </div>
+
+      <div class="stats-footer">
+        <span>👥 Players Online: <span id="online-count">0</span></span>
+        <span>🎮 Active Games: <span id="games-count">0</span></span>
+      </div>
+    </div>
+
+    <!-- Lobby Screen -->
+    <div id="lobby-screen" class="screen">
+      <div class="lobby-container">
+        <h2 class="neon-text" id="lobby-title">Waiting for Players...</h2>
+        <div id="lobby-players" class="player-list"></div>
+        <div class="lobby-actions">
+          <button id="start-game-btn" class="arcade-button" disabled>Start Game</button>
+          <button id="leave-lobby-btn" class="arcade-button secondary">Leave Lobby</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div id="game-container"></div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboard-screen" class="screen">
+      <div class="leaderboard-container">
+        <h2 class="neon-text">🏆 Hall of Fame</h2>
+        <div class="leaderboard-tabs">
+          <button class="tab-btn active" data-game="space-invaders">Space Invaders</button>
+          <button class="tab-btn" data-game="pong">Pong</button>
+          <button class="tab-btn" data-game="snake">Snake</button>
+          <button class="tab-btn" data-game="breakout">Breakout</button>
+          <button class="tab-btn" data-game="tetris">Tetris</button>
+          <button class="tab-btn" data-game="asteroids">Asteroids</button>
+          <button class="tab-btn" data-game="pacman">Pac-Man</button>
+          <button class="tab-btn" data-game="racing">Racing</button>
+          <button class="tab-btn" data-game="tank-battle">Tank Battle</button>
+        </div>
+        <div id="leaderboard-content" class="leaderboard-list"></div>
+        <button id="back-to-menu-btn" class="arcade-button">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+  <script src="/js/games/SpaceInvaders.js"></script>
+  <script src="/js/games/Pong.js"></script>
+  <script src="/js/games/Snake.js"></script>
+  <script src="/js/games/Breakout.js"></script>
+  <script src="/js/games/Tetris.js"></script>
+  <script src="/js/games/Asteroids.js"></script>
+  <script src="/js/games/PacMan.js"></script>
+  <script src="/js/games/RacingGame.js"></script>
+  <script src="/js/games/TankBattle.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
